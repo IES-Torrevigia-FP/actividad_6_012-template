@@ -1,4 +1,3 @@
-
 # 🎯 Actividad 6.12 – `git bisect`: encontrar el commit que rompió el código
 
 > Sabes usar `log`, `revert`, `reset` y `blame` para inspeccionar y deshacer cambios.
@@ -68,7 +67,6 @@ Al finalizar esta actividad serás capaz de:
    ```
 
 5. Crea varios commits “intermedios”:
-
    - Commit 2:
 
      ```bash
@@ -187,7 +185,6 @@ En este ejercicio usarás una prueba manual sencilla:
 ### Reto 3.2 – Probar commits intermedios
 
 1. Para cada commit que Git te muestre (se irá moviendo en cada paso):
-
    - Ejecuta:
 
      ```bash
@@ -318,5 +315,34 @@ Tu repositorio de la Actividad 6.12 debe incluir:
 - 3 pts – Calidad de la reflexión en `reflexion-6-12.md` (comprender el enfoque sistemático de depuración).
 
 **Puntuación máxima: 10 puntos.**
+
+---
+
+## 🤖 Evaluación automática y redacción de informe
+
+Esta actividad incluye una evaluación automática similar a la de la actividad 6.9, adaptada a `git bisect` (proceso manual `good/bad`, `reset` y parte opcional con `git bisect run`):
+
+- Workflow: `.github/workflows/evaluacion.yml`
+- Script de evaluación: `tools/evaluar_repo.py`
+- Script de redacción IA: `tools/ai_redactor.py`
+
+### ¿Qué genera?
+
+Al ejecutarse en GitHub Actions, se generan los siguientes archivos en `reportes/`:
+
+- `informe.md` (resumen técnico de evaluación)
+- `informe.json` (métricas en formato estructurado)
+- `metricas.csv` (puntuaciones por criterio)
+- `arbol.txt` (resumen del árbol del repositorio)
+
+Si hay credenciales de IA configuradas en Secrets/Variables, también se generan:
+
+- `retro.md` (retroalimentación redactada por IA)
+- `retro.docx` (versión formal en Word)
+
+### Parámetros del workflow (`workflow_dispatch`)
+
+- `min_commits` (por defecto: `5`)
+- `required_files` (por defecto: `contador.py,cp1-historial-bisect.txt,cp2-prueba-manual.txt,cp3-proceso-bisect.txt,reflexion-6-12.md`)
 
 ---
